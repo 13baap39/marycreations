@@ -10,24 +10,20 @@
   <p style="color: #666;">Please wait a second...</p>
   <a id="appBtn" href="intent://www.meesho.com/MARYCREATIONSS#Intent;scheme=https;package=com.meesho.supply;S.browser_fallback_url=https%3A%2F%2Fwww.meesho.com%2FMARYCREATIONSS;end" style="display: inline-block; margin-top: 20px; padding: 12px 24px; background: #9f2089; color: white; text-decoration: none; border-radius: 6px; font-weight: bold;">Open in Meesho App</a>
 
-  <script>
-    var shopSlug = "MARYCREATIONSS";
-    var webUrl = "https://www.meesho.com/" + shopSlug;
-    var androidIntent = "intent://www.meesho.com/" + shopSlug + "#Intent;scheme=https;package=com.meesho.supply;S.browser_fallback_url=" + encodeURIComponent(webUrl) + ";end";
-    var iosScheme = "meesho://www.meesho.com/" + shopSlug;
-    var ua = navigator.userAgent || navigator.vendor || window.opera;
+<script>
+  const webUrl = "https://www.meesho.com/MARYCREATIONSS";
+  const button = document.getElementById("appBtn");
+  const isAndroid = /Android/i.test(navigator.userAgent);
 
-    if (/android/i.test(ua)) {
-      document.getElementById("appBtn").href = androidIntent;
-      window.location.href = androidIntent;
-    } else if (/iPad|iPhone|iPod/.test(ua) && !window.MSStream) {
-      document.getElementById("appBtn").href = iosScheme;
-      window.location.href = iosScheme;
-      setTimeout(function () { window.location.href = webUrl; }, 1500);
-    } else {
-      document.getElementById("appBtn").href = webUrl;
-      window.location.href = webUrl;
-    }
-  </script>
+  button.href = isAndroid
+    ? "intent://www.meesho.com/MARYCREATIONSS#Intent;" +
+      "scheme=https;package=com.meesho.supply;" +
+      "S.browser_fallback_url=" + encodeURIComponent(webUrl) + ";end"
+    : webUrl;
+
+  document.querySelector("h3").textContent = "MARY CREATIONS";
+  document.querySelector("p").textContent =
+    "Tap below to visit our Meesho shop.";
+</script>
 </body>
 </html>
