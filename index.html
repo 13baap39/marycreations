@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Opening MARY CREATIONS on Meesho...</title>
+  <script>
+    window.onload = function () {
+      var shopSlug = "MARYCREATIONSS";
+      var webUrl = "https://www.meesho.com/" + shopSlug;
+      var androidIntent = "intent://www.meesho.com/" + shopSlug + "#Intent;scheme=https;package=com.meesho.supply;S.browser_fallback_url=" + encodeURIComponent(webUrl) + ";end";
+      var iosScheme = "meesho://www.meesho.com/" + shopSlug;
+      
+      var ua = navigator.userAgent || navigator.vendor || window.opera;
+
+      if (/android/i.test(ua)) {
+        window.location.replace(androidIntent);
+      } else if (/iPad|iPhone|iPod/.test(ua) && !window.MSStream) {
+        window.location.replace(iosScheme);
+        setTimeout(function () {
+          window.location.replace(webUrl);
+        }, 1500);
+      } else {
+        window.location.replace(webUrl);
+      }
+    };
+  </script>
+</head>
+<body style="font-family: sans-serif; text-align: center; padding-top: 50px;">
+  <p>Opening MARY CREATIONS on Meesho App...</p>
+  <p><a href="https://www.meesho.com/MARYCREATIONSS">Tap here if it doesn't open automatically</a></p>
+</body>
+</html>
