@@ -3,31 +3,31 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Opening MARY CREATIONS on Meesho...</title>
-  <script>
-    window.onload = function () {
-      var shopSlug = "MARYCREATIONSS";
-      var webUrl = "https://www.meesho.com/" + shopSlug;
-      var androidIntent = "intent://www.meesho.com/" + shopSlug + "#Intent;scheme=https;package=com.meesho.supply;S.browser_fallback_url=" + encodeURIComponent(webUrl) + ";end";
-      var iosScheme = "meesho://www.meesho.com/" + shopSlug;
-      
-      var ua = navigator.userAgent || navigator.vendor || window.opera;
-
-      if (/android/i.test(ua)) {
-        window.location.replace(androidIntent);
-      } else if (/iPad|iPhone|iPod/.test(ua) && !window.MSStream) {
-        window.location.replace(iosScheme);
-        setTimeout(function () {
-          window.location.replace(webUrl);
-        }, 1500);
-      } else {
-        window.location.replace(webUrl);
-      }
-    };
-  </script>
+  <title>MARY CREATIONS - Meesho Store</title>
 </head>
-<body style="font-family: sans-serif; text-align: center; padding-top: 50px;">
-  <p>Opening MARY CREATIONS on Meesho App...</p>
-  <p><a href="https://www.meesho.com/MARYCREATIONSS">Tap here if it doesn't open automatically</a></p>
+<body style="font-family: sans-serif; text-align: center; padding-top: 60px;">
+  <h3>Opening MARY CREATIONS on Meesho...</h3>
+  <p style="color: #666;">Please wait a second...</p>
+  <a id="appBtn" href="intent://www.meesho.com/MARYCREATIONSS#Intent;scheme=https;package=com.meesho.supply;S.browser_fallback_url=https%3A%2F%2Fwww.meesho.com%2FMARYCREATIONSS;end" style="display: inline-block; margin-top: 20px; padding: 12px 24px; background: #9f2089; color: white; text-decoration: none; border-radius: 6px; font-weight: bold;">Open in Meesho App</a>
+
+  <script>
+    var shopSlug = "MARYCREATIONSS";
+    var webUrl = "https://www.meesho.com/" + shopSlug;
+    var androidIntent = "intent://www.meesho.com/" + shopSlug + "#Intent;scheme=https;package=com.meesho.supply;S.browser_fallback_url=" + encodeURIComponent(webUrl) + ";end";
+    var iosScheme = "meesho://www.meesho.com/" + shopSlug;
+    var ua = navigator.userAgent || navigator.vendor || window.opera;
+
+    if (/android/i.test(ua)) {
+      document.getElementById("appBtn").href = androidIntent;
+      window.location.href = androidIntent;
+    } else if (/iPad|iPhone|iPod/.test(ua) && !window.MSStream) {
+      document.getElementById("appBtn").href = iosScheme;
+      window.location.href = iosScheme;
+      setTimeout(function () { window.location.href = webUrl; }, 1500);
+    } else {
+      document.getElementById("appBtn").href = webUrl;
+      window.location.href = webUrl;
+    }
+  </script>
 </body>
 </html>
